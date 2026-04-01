@@ -57,6 +57,12 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        link: "hsl(var(--link))",
+        "code-bg": "hsl(var(--code-bg))",
+        "code-border": "hsl(var(--code-border))",
+        "table-header": "hsl(var(--table-header))",
+        "table-border": "hsl(var(--table-border))",
+        "table-stripe": "hsl(var(--table-stripe))",
       },
       borderRadius: {
         lg: "var(--radius)",
