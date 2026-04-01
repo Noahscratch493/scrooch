@@ -1,16 +1,54 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import DocsSidebar from "@/components/DocsSidebar";
+import MarkdownRenderer from "@/components/MarkdownRenderer";
+import { docs } from "@/content/docs";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const [activePage, setActivePage] = useState("README.md");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const content = docs[activePage] || "# Page not found";
+
+  const handleNavigate = (page: string) => {
+    setActivePage(page);
+    setMobileOpen(false);
+    window.scrollTo(0, 0);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="flex min-h-screen bg-background">
+      {/* Mobile toggle */}
+      <button
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="fixed top-4 left-4 z-50 md:hidden p-2 rounded-lg bg-card border border-border text-foreground"
+      >
+        {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+
+      {/* Sidebar - mobile overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setMobileOpen(false)}>
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+          <div className="relative z-50 w-64" onClick={(e) => e.stopPropagation()}>
+            <DocsSidebar activePage={activePage} onNavigate={handleNavigate} />
+          </div>
+        </div>
+      )}
+
+      {/* Sidebar - desktop */}
+      <div className="hidden md:block">
+        <DocsSidebar activePage={activePage} onNavigate={handleNavigate} />
+      </div>
+
+      {/* Main content */}
+      <main className="flex-1 min-w-0">
+        <div className="max-w-3xl mx-auto px-6 md:px-10 py-12 md:py-16">
+          <MarkdownRenderer content={content} />
+        </div>
+      </main>
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
